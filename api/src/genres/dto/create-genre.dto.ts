@@ -9,4 +9,9 @@ export class CreateGenreDto {
   @IsString()
   @IsOptional()
   description?: string;
+
+  @IsString()
+  @IsOptional()
+  @MaxLength(100)
+  slug: string;
 }

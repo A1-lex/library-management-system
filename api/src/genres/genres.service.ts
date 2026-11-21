@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateGenreDto } from './dto/create-genre.dto';
 import { UpdateGenreDto } from './dto/update-genre.dto';
+import { handlePrismaError } from '../prisma/prisma-error.helper';
 
 @Injectable()
 export class GenresService {
@@ -13,7 +14,7 @@ export class GenresService {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)+/g, '');
-    return this.prisma.genre.create({ data: { ...dto, slug } });
+    return this.prisma.genre.create({ data: { ...dto, slug } }).catch((error) => handlePrismaError(error, 'Genre'));
   }
 
   findAll() {
