@@ -1,7 +1,8 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe, Query } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
+import { ListBooksDto } from './dto/list-books.dto';
 
 @Controller('books')
 export class BooksController {
@@ -13,9 +14,10 @@ export class BooksController {
   }
 
   @Get()
-  findAll() {
-    return this.booksService.findAll();
+  findAll(@Query() query: ListBooksDto) {
+    return this.booksService.findAll(query);
   }
+
 
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
