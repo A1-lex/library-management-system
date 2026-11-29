@@ -16,7 +16,7 @@ export class RolesGuard implements CanActivate {
     if (!required || required.length === 0) return true;
 
     const req = context.switchToHttp().getRequest();
-    // false makes Nest respond with 403
-    return required.includes(req.user?.role);
+    if (!req.user) return false;
+    return required.includes(req.user.role);
   }
 }
