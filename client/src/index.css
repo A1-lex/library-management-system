@@ -1,0 +1,14 @@
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1 fr));
+    gap: 1rem;
+}
+
+.book-card {
+    display: block;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+}
