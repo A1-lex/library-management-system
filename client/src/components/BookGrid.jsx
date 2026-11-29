@@ -44,7 +44,7 @@ export default function BookGrid({search = '', genreId = ''}) {
     if (books.length === 0) return <p>No books found.</p>;
 
     return (
-        <div className="bookgrid">
+        <div className="book-grid">
             {books.map((b) => (
                 <BookCard key={b.id} book={b} />
             ))}
