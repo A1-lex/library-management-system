@@ -29,6 +29,5 @@ export class CreateBookDto {
 
   @IsInt()
   @Min(1)
-  @MaxLength(20)
   genreId: number;
 }

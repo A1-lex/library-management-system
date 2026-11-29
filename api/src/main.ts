@@ -13,6 +13,7 @@ async function bootstrap() {
       transform: true, // automatically transform payloads to be objects typed according to their DTO classes
     }),
   );
+  app.enableCors();
   await app.listen(process.env.PORT ?? 3000);
 }
 void bootstrap();
