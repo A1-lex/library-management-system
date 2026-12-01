@@ -15,7 +15,7 @@ export default function Navbar() {
         <nav className="navbar">
             <Link to="/">Library</Link>
             <span>Reading  ({books.length})</span>
-            <Link to= "book-space">Book a space</Link>
+            <Link to= "/book-space">Book a space</Link>
             {token ? (
                 <button onClick={logout}>Logout</button>
             ): (
