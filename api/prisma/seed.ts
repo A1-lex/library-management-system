@@ -33,8 +33,14 @@ const books = [
   { title: "A People's History of the United States", author: 'Howard Zinn', isbn: '978-1-000-00020-0', genre: 'history', copies: 1 },
 ];
 
+// ... keep your existing genres and books arrays above ...
+
+const spaces = [
+  { name: 'Study Room A', capacity: 4 },
+  { name: 'Study Room B', capacity: 6 },
+];
+
 async function main() {
-  // upsert makes the seed safe to run more than once
   const genreIds: Record<string, number> = {};
   for (const g of genres) {
     const row = await prisma.genre.upsert({
@@ -60,8 +66,20 @@ async function main() {
     });
   }
 
-  const [g, b] = await Promise.all([prisma.genre.count(), prisma.book.count()]);
-  console.log(`Seeded: ${g} genres, ${b} books`);
+  for (const s of spaces) {
+    await prisma.space.upsert({
+      where: { name: s.name },
+      update: {},
+      create: s,
+    });
+  }
+
+  const [g, b, sp] = await Promise.all([
+    prisma.genre.count(),
+    prisma.book.count(),
+    prisma.space.count(),
+  ]);
+  console.log(`Seeded: ${g} genres, ${b} books, ${sp} spaces`);
 }
 
 main()
