@@ -6,10 +6,9 @@ import { BooksModule } from './books/books.module';
 import { AuthModule } from './auth/auth.module';
 import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
 import { BookingsModule } from './bookings/bookings.module';
-import { AdminModule } from './admin/admin.module';
 
 @Module({
-  imports: [GenresModule, BooksModule, AuthModule, BorrowRequestsModule, BookingsModule, AdminModule],
+  imports: [GenresModule, BooksModule, AuthModule, BorrowRequestsModule, BookingsModule],
   controllers: [AppController],
   providers: [AppService],
 })

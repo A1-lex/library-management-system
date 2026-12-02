@@ -23,6 +23,12 @@ export class BorrowRequestsController {
     return this.service.findMine(req.user.id);
   }
 
+  @Get()
+  @Roles('LIBRARIAN')
+  findAll() {
+    return this.service.findAll();
+  }
+
   @Patch(':id')
   @Roles('LIBRARIAN')
   update(
