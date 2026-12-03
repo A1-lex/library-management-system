@@ -5,10 +5,13 @@ import { GenresService } from './genres.service';
 describe('GenresController', () => {
   let controller: GenresController;
 
+  //fake service, enough for the controller to be created
+  const mockGenresService = {};
+
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [GenresController],
-      providers: [GenresService],
+      providers: [GenresService, { provide: GenresService, useValue: mockGenresService }],
     }).compile();
 
     controller = module.get<GenresController>(GenresController);
